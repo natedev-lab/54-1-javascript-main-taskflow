@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABP - M4 | TaskFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="./assets/css/styles.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script defer src="https://momentjs.com/downloads/moment-with-locales.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+   <script type="module" src="./assets/script.js"></script>
+</head>
+
+<body>
+
+   <header class="header-moderno py-4 mb-5">
+        <div class="container text-center">
+            <h1 class="titulo-principal mb-1">
+                Aplicación <span class="resalte-brand">TaskFlow</span>
+            </h1>
+            <p class="subtitulo-header mb-0">Gestión Inteligente de Tareas</p>
+        </div>
+    </header>
+
+    <main class="container">
+<main class="container">
+
+        <section class="row mb-4">
+            
+            <div class="col-md-6 mb-3 mb-md-0">
+                <div class="card shadow-sm border-success h-100">
+                    <div class="card-body text-center">
+                        <h5 class="text-success fw-bold mb-0">Nivel <span id="nivel-texto">1</span></h5>
+                        <div class="avatar-container my-2" style="height: 100px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+                            <div id="sapito" style="font-size: 3rem; transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: scale(1);">🐸</div>
+                        </div>
+                        <p class="mb-1 text-muted small"><span id="xp-actual">0</span> / <span id="xp-meta">100</span> XP</p>
+                        <div class="progress" style="height: 15px;">
+                            <div id="barra-xp" class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100 border-warning">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        
+                        <button class="btn btn-warning w-100 fw-bold shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#pomodoroTab" aria-expanded="false" aria-controls="pomodoroTab">
+                            ⏱️ Mostrar / Ocultar Pomodoro
+                        </button>
+
+                        <div class="collapse mt-3" id="pomodoroTab">
+                            <div class="text-center bg-light rounded p-3 border">
+                                <h2 class="display-5 fw-bold text-primary mb-0" id="tiempo-display">25:00</h2>
+                                <p class="text-muted small mb-2" id="estado-pomodoro">Listo para enfocarte</p>
+                                
+                                <div class="row mb-2 g-2">
+                                    <div class="col-6">
+                                        <label class="form-label small mb-0">Trabajo (min)</label>
+                                        <input type="number" id="input-trabajo" class="form-control form-control-sm text-center" value="25" min="1">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small mb-0">Descanso (min)</label>
+                                        <input type="number" id="input-descanso" class="form-control form-control-sm text-center" value="5" min="1">
+                                    </div>
+                                </div>
+
+                                <div class="btn-group w-100 mt-2">
+                                    <button class="btn btn-sm btn-primary" id="btn-iniciar">▶ Iniciar</button>
+                                    <button class="btn btn-sm btn-secondary" id="btn-pausar">⏸ Pausar</button>
+                                    <button class="btn btn-sm btn-danger" id="btn-reiniciar">🔄 Reiniciar</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <section class="card p-4 mb-4 shadow-sm">
+            <h2 class="h4 mb-3">Crea tus tareas...</h2>
+            <form id="form-add-tarea">
+                <div class="row mb-3">
+                    <div class="col-md-4 mb-2">
+                        <input type="text" class="form-control" name="descripcion"
+                            placeholder="Ingresa la descripción de la tarea..." required>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <select class="form-select" name="prioridad">
+                            <option value="Baja">Prioridad Baja</option>
+                            <option value="Media" selected>Prioridad Media</option>
+                            <option value="Alta">Prioridad Alta</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-2">
+                        <select class="form-select" name="categoria">
+                            <option value="Personal" selected>Personal</option>
+                            <option value="Trabajo">Trabajo</option>
+                            <option value="Estudios">Estudios</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <input type="date" class="form-control" name="fechaLimite" required>
+                    </div>
+                </div>
+
+                <div>
+                    <input type="submit" class="btn btn-primary" id="btn-crear-tarea" value="Añadir Tarea">
+
+                    <button class="btn btn-primary d-none" type="button" disabled id="btn-crear-tarea-spinner">
+                        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                        <span role="status">Creando tarea...</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="py-3">
+            <section class="py-3">
+            <h2 class="text-center mb-4">Lista de tareas</h2>
+
+            <div class="row mb-3 bg-light p-3 rounded border">
+                <div class="col-md-4 mb-2">
+                    <label class="form-label small fw-bold">Filtrar por Estado:</label>
+                    <select id="filtro-estado" class="form-select">
+                        <option value="todas">Todas las tareas</option>
+                        <option value="pendientes">Pendientes</option>
+                        <option value="completadas">Completadas</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-8 mb-2">
+                    <label class="form-label small fw-bold">Buscar Tarea:</label>
+                    <input type="text" id="buscar-tarea" class="form-control" placeholder="Escribe para buscar por descripción...">
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <div class="table-container">
+                    
+                    <table id="lista-tareas" class="text-center w-100">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="p-2">ID</th>
+                                <th class="p-2">Descripción</th>
+                                <th class="p-2">Prioridad</th>
+                                <th class="p-2">Categoría</th>
+                                <th class="p-2">Fecha Límite</th>
+                                <th class="p-2">Acciones</th>
+                            </tr>
+                        </thead>
+                        
+                        <tbody class="placeholder-glow" id="cuerpo-tabla-placeholder">
+                            <tr>
+                                <td><span class="placeholder col-12"></span></td>
+                                <td><span class="placeholder col-6"></span></td>
+                                <td><span class="placeholder col-12"></span></td>
+                                <td><span class="placeholder col-8 bg-secondary"></span></td>
+                                <td><span class="placeholder col-8 bg-secondary"></span></td>
+                                <td><span class="placeholder col-10"></span></td>
+                                <td>
+                                    <a href="#" tabindex="-1" class="btn btn-sm btn-danger disabled placeholder col-8"></a>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                        <tbody id="cuerpo-tabla" class="d-none">
+                            </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-3">
+            <div class="mt-2 p-4 border rounded shadow-sm bg-white">
+                <h5 id="texto-resumen" class="text-center mb-3">No tienes tareas registradas. ¡Añade una!</h5>
+                <div class="progress" style="height: 30px; font-size: 16px;">
+                    <div id="barra-progreso" class="progress-bar progress-bar-striped progress-bar-animated bg-success fw-bold" role="progressbar" style="width: 0%;">0%</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="modalEliminarLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title" id="modalEliminarLabel">Confirmar Eliminación</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        ¿Estás seguro de que deseas eliminar esta tarea? Esta acción no se puede deshacer.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-danger" id="btn-confirmar-eliminar">Sí, eliminar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+<div class="modal fade" id="modalFinalizar" tabindex="-1" aria-labelledby="modalFinalizarLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-success">
+                    <div class="modal-header bg-success text-white">
+                        <h5 class="modal-title" id="modalFinalizarLabel">Confirmar Finalización</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="fs-5 mb-0">¿Está seguro de finalizar esta tarea?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-success fw-bold" id="btn-confirmar-finalizar">Sí, finalizar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+/* --- Estilos para el Header Moderno --- */
+.header-moderno {
+    /* Degradado oscuro premium en lugar de un color sólido */
+    background: linear-gradient(135deg, #1e2024 0%, #0b0c0e 100%); 
+    border-bottom: 4px solid #0d6efd; /* Línea de acento azul en la base */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* Sombra elegante */
+}
+
+.titulo-principal {
+    color: #f8f9fa; /* Blanco suave */
+    font-weight: 700;
+    font-size: 2.2rem;
+    letter-spacing: 0.5px;
+}
+
+.resalte-brand {
+    color: #0d6efd; /* Azul brillante (hace juego con tu categoría personal) */
+    text-shadow: 0 0 12px rgba(13, 110, 253, 0.4); /* Pequeño efecto de brillo */
+}
+
+.subtitulo-header {
+    color: #adb5bd; /* Gris claro */
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 1.5px; /* Separa un poco las letras */
+    text-transform: uppercase; /* Convierte todo a mayúsculas para más formalidad */
+}
+/* --- Estilos Modernos para el Contenedor --- */
+.table-container {
+    background: white;
+    padding: 30px 20px; /* Un poco más de espacio arriba y abajo */
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08); /* Sombra más suave y moderna */
+    margin-top: 20px;
+}
+
+/* --- Estilos de la Tabla Principal --- */
+#lista-tareas {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px; /* Aumentamos un poco la separación entre filas */
+}
+
+/* Alineación y respiro (padding) para las celdas */
+#lista-tareas th, 
+#lista-tareas td {
+    padding: 16px 12px; /* Esto hace que la fila sea más gordita y legible */
+    vertical-align: middle;
+}
+
+/* Estilo de los encabezados */
+#lista-tareas thead th {
+    color: #495057;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border-bottom: none;
+}
+
+/* --- Estilos de cada Fila (Efecto Tarjeta) --- */
+#lista-tareas tbody tr {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02); /* Sombrita súper sutil */
+    transition: all 0.3s ease; /* Transición más fluida */
+}
+
+/* Redondeamos SOLO las esquinas izquierda y derecha de la fila */
+#lista-tareas tbody tr td:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+#lista-tareas tbody tr td:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* Efecto hover espectacular (Se levanta un poco la tarjeta) */
+#lista-tareas tbody tr:hover {
+    background-color: #ffffff;
+    transform: translateY(-3px); /* Se mueve hacia arriba suavemente */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1); /* La sombra crece */
+}
+
+
+/* --- CLASES DE ALTA LEGIBILIDAD (Para tu vista) --- */
+/* Cambiamos el amarillo "warning" por un naranja oscuro que sí se lee bien */
+.text-alerta-naranja {
+    color: #856404 !important; /* Marrón/naranja oscuro */
+    font-weight: 700;
+}
+
+.text-peligro-fuerte {
+    color: #a71d2a !important; /* Rojo sangre, más oscuro que el de Bootstrap */
+    font-weight: 700;
+}
+
+/* Etiquetas (Badges) estilo moderno */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px; /* Estilo 'Pill' */
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+#lista-tareas li {
+    list-style-type: none;
+    border: 1px solid black;
+    padding: 16px;
+}
+
+/* Transición suave para cuando se completa la tarea */
+.tarea-texto {
+    transition: all 0.3s ease;
+}
+
+/* Tarea completada: Sobreescribe los demás colores */
+.tarea-completada {
+    text-decoration: line-through;
+    color: #6c757d !important; 
+}
+
+/* Tareas urgentes (vencidas o a punto de vencer) */
+.tarea-urgente {
+    color: #dc3545 !important; 
+    font-weight: bold;
+}
+
+/* --- COLORES DE PRIORIDAD (Letra de la tarea) --- */
+.prioridad-baja {
+    color: #1b5e20; /* Verde oscuro de alto contraste */
+}
+.prioridad-media {
+    color: #996500; /* Amarillo oscuro/Ocre muy legible sobre blanco */
+}
+.prioridad-alta {
+    color: #d32f2f; /* Rojo oscuro nítido */
+}
+
+/* --- COLORES DE CATEGORÍA (Fondo de los tags) --- */
+.cat-personal {
+    background-color: #0d6efd !important; /* Azul Bootstrap */
+    color: white;
+}
+.cat-estudios {
+    background-color: #6f42c1 !important; /* Morado Bootstrap */
+    color: white;
+}
+.cat-trabajo {
+    background-color: #fd7e14 !important; /* Naranja Bootstrap */
+    color: white;
+}
+
+/* Opacidad y fondo gris para la fila entera */
+.fila-completada {
+    opacity: 0.6;
+    background-color: #f8f9fa !important; /* Gris claro de Bootstrap */
+    transition: all 0.3s ease;
+}
+
+/* Tachado para el texto de la tarea */
+.tarea-completada strong {
+    text-decoration: line-through;
+    color: #6c757d; /* Texto gris */
+}
+
+/* Quitamos el efecto de elevación al pasar el mouse si ya está completada */
+#lista-tareas tbody tr.fila-completada:hover {
+    transform: none; 
+    box-shadow: none;
+}
+
+/* Animación del Sapito al subir de nivel */
+.level-up-animation {
+    animation: saltito 0.5s ease-in-out 2;
+}
+
+@keyframes saltito {
+    0%, 100% { transform: translateY(0) scale(var(--escala-actual, 1)); }
+    50% { transform: translateY(-20px) scale(var(--escala-actual, 1)); }
+}
+
+#sapito {
+    font-size: 3rem; 
+    /* Agregamos 'filter' a la transición para que el cambio de color sea suave */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.5s ease-in-out; 
+    transform: scale(var(--escala-actual, 1));
+}
+
+/* Animación para cuando aparece un nuevo amigo */
+.amigo-animacion {
+    animation: aparecerAmigo 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    display: inline-block;
+}
+
+@keyframes aparecerAmigo {
+    0% { opacity: 0; transform: scale(0) translateY(-20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
